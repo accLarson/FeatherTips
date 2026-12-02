@@ -1,5 +1,7 @@
 package dev.zerek.feathertips;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import dev.zerek.feathertips.commands.*;
 import dev.zerek.feathertips.listeners.PlayerJoinListener;
 import dev.zerek.feathertips.managers.ConfigManager;
@@ -51,6 +53,26 @@ public final class FeatherTips extends JavaPlugin {
         this.getCommand("announce").setExecutor(new AnnounceCommand(this));
         this.getCommand("announce").setTabCompleter(new AnnounceTabCompleter());
 
+        printBanner();
+    }
+
+    private void printBanner() {
+        String version = getPluginMeta().getVersion();
+        String author = String.join(", ", getPluginMeta().getAuthors());
+        String line1 = "FeatherTips v" + version;
+        String line2 = "Author: " + author;
+        int width = Math.max(line1.length(), line2.length()) + 4;
+        String border = "─".repeat(width);
+        MiniMessage mm = MiniMessage.miniMessage();
+        Component[] lines = {
+                mm.deserialize("<dark_gray>┌" + border + "┐"),
+                mm.deserialize("<dark_gray>│  <blue>FeatherTips v" + version + " ".repeat(width - line1.length() - 2) + "<dark_gray>│"),
+                mm.deserialize("<dark_gray>│  <gray>Author: " + author + " ".repeat(width - line2.length() - 2) + "<dark_gray>│"),
+                mm.deserialize("<dark_gray>└" + border + "┘"),
+        };
+        for (Component line : lines) {
+            getServer().getConsoleSender().sendMessage(line);
+        }
     }
 
     @Override
