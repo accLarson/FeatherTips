@@ -111,5 +111,7 @@ buildNumber.properties
 
 # Common working directory
 run/
-/.codebuddy/.gitignore
-/.codebuddy/summary.md
+
+# Gradle
+.gradle/
+build/
