@@ -1,7 +1,7 @@
 name: FeatherTips
 version: '${version}'
 main: dev.zerek.feathertips.FeatherTips
-api-version: '26.1'
+api-version: '26.3'
 authors: [ Zerek ]
 description: Conveniently make information available to players.
 commands:
